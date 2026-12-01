@@ -327,63 +327,8 @@
         </div>
       </div>
     </section>
-
-    <!-- PESTAÑA 2: MANUAL Y FÍSICA -->
-    <section id="manual" class="tab-panel">
-      <div class="grid-2">
-        <div class="card">
-          <h2>Arquitectura Interna y Funcionamiento del Tubo</h2>
-          <ul>
-            <li><strong>Electrodos (cátodo y ánodo):</strong> Dentro del tubo Geiger-Müller hay dos electrodos: el <strong>cátodo</strong> (conectado al polo negativo, que coincide con la pared metálica cilíndrica exterior) y el <strong>ánodo</strong> (un hilo central muy fino, aislado eléctricamente y polarizado con voltaje positivo).</li>
-            <li><strong>Resistencia de polarización (MΩ):</strong> El alto voltaje no se aplica directamente al tubo; se inserta en serie una resistencia de valor óhmico alto (del orden de varios <strong>megaohmios, MΩ</strong>). Al producirse la avalancha, la caída de tensión en esta resistencia reduce momentáneamente el voltaje del tubo y ayuda a extinguir la descarga eléctrica.</li>
-            <li><strong>Región de avalancha total:</strong> A diferencia de las cámaras de ionización y los contadores proporcionales (que operan a menor voltaje y amplifican solo una fracción del gas), en el régimen Geiger el campo eléctrico es tan intenso que <strong>toda la cámara de gas se ioniza en avalancha</strong> ante un único par de iones.</li>
-            <li><strong>Meseta de Geiger (<em>Plateau</em>):</strong> Es el rango de voltaje óptimo de trabajo (dependiente de la geometría de la sonda y la mezcla gaseosa), situado justo por debajo del punto crítico donde ocurriría una descarga continua permanente.</li>
-          </ul>
-        </div>
-
-        <div class="card pastel-peach">
-          <h2>Limitaciones Fundamentales del Instrumento</h2>
-          <ol>
-            <li><strong>No distingue energía ni tipo de partícula:</strong> Debido a que la avalancha satura todo el volumen del tubo, el pulso eléctrico de salida tiene <strong>siempre la misma amplitud</strong> sin importar la energía de la radiación incidente. Por sí solo, el tubo no diferencia entre una partícula alfa, beta o gamma (para eso se usan láminas absorbentes o cámaras de ionización).</li>
-            <li><strong>Tiempo muerto y saturación a altas tasas:</strong> Tras cada evento de ionización existe un breve intervalo de ceguera llamado <strong>tiempo muerto</strong> (~100–200 µs), durante el cual los iones positivos lentos apantallan el ánodo y cualquier nueva radiación que entre no genera cuenta. A tasas muy altas (por encima de <strong>10<sup>4</sup> – 10<sup>5</sup> cuentas por segundo</strong>), el contador subestima la lectura real o se satura.</li>
-          </ol>
-
-          <h3 style="margin-top: 1.1rem;">Guía Rápida de Operación (ST360)</h3>
-          <ol>
-            <li><strong>Conexión y encendido:</strong> Conecta el cable de alimentación en la toma AC y verifica que la sonda GM esté conectada al puerto BNC.</li>
-            <li><strong>Ajuste de Alto Voltaje:</strong> Selecciona <code>HIGH VOLTAGE</code> con <code>DISPLAY SELECT</code> y ajusta el voltaje con <code>UP</code>/<code>DOWN</code> dentro de la meseta del tubo (<strong>850 V – 1000 V</strong>; recomendado <strong>900 V</strong>).</li>
-            <li><strong>Medición de fondo:</strong> Sin fuente en el portamuestras, presiona <code>COUNT</code> para registrar la radiación ambiental base.</li>
-            <li><strong>Colocación de muestra y blindaje:</strong> Inserta la pastilla radiactiva en el nivel deseado, configura el tiempo en <code>TIME</code> si deseas conteo temporizado y pulsa <code>COUNT</code>.</li>
-          </ol>
-        </div>
-      </div>
-    </section>
-
-    <!-- PESTAÑA 3: SIMULADOR -->
-    <section id="simulador" class="tab-panel">
-      <div class="card">
-        <div class="sim-toolbar">
-          <div>
-            <h2>Entorno de Simulación 3D <span class="badge">Módulo Activo</span></h2>
-            <p>¡¡Bienvenido!!</p>
-          </div>
-          <div>
-            <button class="btn" id="reloadSimBtn">Recargar Simulación</button>
-            <button class="btn" id="fullscreenSimBtn">Pantalla Completa</button>
-          </div>
-        </div>
-        <div class="sim-box" id="simContainer">
-          <iframe
-            id="simFrame"
-            src="./Simulacion/index.html"
-            title="Simulación del Contador Geiger-Müller ST360"
-            allowfullscreen
-          ></iframe>
-        </div>
-      </div>
-    </section>
-
-    <!-- PESTAÑA 4: EXPERIENCIAS DE LABORATORIO -->
+    
+     <!-- PESTAÑA 2: EXPERIENCIAS DE LABORATORIO -->
     <section id="practicas" class="tab-panel">
       <div class="card pastel-mint">
         <h2>Experiencias de Laboratorio Propuestas</h2>
@@ -434,6 +379,62 @@
       </div>
     </section>
 
+    <!-- PESTAÑA 3: MANUAL Y FÍSICA -->
+    <section id="manual" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Arquitectura Interna y Funcionamiento del Tubo</h2>
+          <ul>
+            <li><strong>Electrodos (cátodo y ánodo):</strong> Dentro del tubo Geiger-Müller hay dos electrodos: el <strong>cátodo</strong> (conectado al polo negativo, que coincide con la pared metálica cilíndrica exterior) y el <strong>ánodo</strong> (un hilo central muy fino, aislado eléctricamente y polarizado con voltaje positivo).</li>
+            <li><strong>Resistencia de polarización (MΩ):</strong> El alto voltaje no se aplica directamente al tubo; se inserta en serie una resistencia de valor óhmico alto (del orden de varios <strong>megaohmios, MΩ</strong>). Al producirse la avalancha, la caída de tensión en esta resistencia reduce momentáneamente el voltaje del tubo y ayuda a extinguir la descarga eléctrica.</li>
+            <li><strong>Región de avalancha total:</strong> A diferencia de las cámaras de ionización y los contadores proporcionales (que operan a menor voltaje y amplifican solo una fracción del gas), en el régimen Geiger el campo eléctrico es tan intenso que <strong>toda la cámara de gas se ioniza en avalancha</strong> ante un único par de iones.</li>
+            <li><strong>Meseta de Geiger (<em>Plateau</em>):</strong> Es el rango de voltaje óptimo de trabajo (dependiente de la geometría de la sonda y la mezcla gaseosa), situado justo por debajo del punto crítico donde ocurriría una descarga continua permanente.</li>
+          </ul>
+        </div>
+
+        <div class="card pastel-peach">
+          <h2>Limitaciones Fundamentales del Instrumento</h2>
+          <ol>
+            <li><strong>No distingue energía ni tipo de partícula:</strong> Debido a que la avalancha satura todo el volumen del tubo, el pulso eléctrico de salida tiene <strong>siempre la misma amplitud</strong> sin importar la energía de la radiación incidente. Por sí solo, el tubo no diferencia entre una partícula alfa, beta o gamma (para eso se usan láminas absorbentes o cámaras de ionización).</li>
+            <li><strong>Tiempo muerto y saturación a altas tasas:</strong> Tras cada evento de ionización existe un breve intervalo de ceguera llamado <strong>tiempo muerto</strong> (~100–200 µs), durante el cual los iones positivos lentos apantallan el ánodo y cualquier nueva radiación que entre no genera cuenta. A tasas muy altas (por encima de <strong>10<sup>4</sup> – 10<sup>5</sup> cuentas por segundo</strong>), el contador subestima la lectura real o se satura.</li>
+          </ol>
+
+          <h3 style="margin-top: 1.1rem;">Guía Rápida de Operación (ST360)</h3>
+          <ol>
+            <li><strong>Conexión y encendido:</strong> Conecta el cable de alimentación en la toma AC y verifica que la sonda GM esté conectada al puerto BNC.</li>
+            <li><strong>Ajuste de Alto Voltaje:</strong> Selecciona <code>HIGH VOLTAGE</code> con <code>DISPLAY SELECT</code> y ajusta el voltaje con <code>UP</code>/<code>DOWN</code> dentro de la meseta del tubo (<strong>850 V – 1000 V</strong>; recomendado <strong>900 V</strong>).</li>
+            <li><strong>Medición de fondo:</strong> Sin fuente en el portamuestras, presiona <code>COUNT</code> para registrar la radiación ambiental base.</li>
+            <li><strong>Colocación de muestra y blindaje:</strong> Inserta la pastilla radiactiva en el nivel deseado, configura el tiempo en <code>TIME</code> si deseas conteo temporizado y pulsa <code>COUNT</code>.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 4: SIMULADOR -->
+    <section id="simulador" class="tab-panel">
+      <div class="card">
+        <div class="sim-toolbar">
+          <div>
+            <h2>Entorno de Simulación 3D <span class="badge">Módulo Activo</span></h2>
+            <p>¡¡Bienvenido!!</p>
+          </div>
+          <div>
+            <button class="btn" id="reloadSimBtn">Recargar Simulación</button>
+            <button class="btn" id="fullscreenSimBtn">Pantalla Completa</button>
+          </div>
+        </div>
+        <div class="sim-box" id="simContainer">
+          <iframe
+            id="simFrame"
+            src="./Simulacion/index.html"
+            title="Simulación del Contador Geiger-Müller ST360"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+    </section>
+
+  
     <!-- PESTAÑA 5: ESPECIFICACIONES -->
     <section id="especificaciones" class="tab-panel">
       <div class="card">
