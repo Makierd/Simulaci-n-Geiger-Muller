@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laboratorio Virtual — Contador Geiger-Müller ST360</title>
+  <style>
+    :root {
+      --bg: #181a1f;              /* Oscuro carbón */
+      --surface: #fbfaf7;         /* Blanco cálido */
+      --surface-pastel: #f3efe9;  /* Pastel crema/arena */
+      --pastel-mint: #d8f3e6;     /* Pastel menta */
+      --pastel-lilac: #ece6fa;    /* Pastel lila */
+      --pastel-peach: #fde8dc;    /* Pastel durazno */
+      --ink-dark: #181a1f;        /* Texto oscuro principal */
+      --ink-muted: #4b515e;       /* Texto oscuro secundario */
+      --ink-light: #f5f4f0;       /* Texto claro sobre oscuro */
+      --border: #d9d4cc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink-dark);
+      line-height: 1.65;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 2px solid var(--border);
+      padding: 1rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand h1 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--ink-dark);
+    }
+
+    .brand p {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tab-btn {
+      background: var(--surface-pastel);
+      color: var(--ink-dark);
+      border: 1px solid var(--border);
+      padding: 0.5rem 0.9rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .tab-btn:hover {
+      background: var(--pastel-lilac);
+      border-color: var(--ink-dark);
+    }
+
+    .tab-btn.active {
+      background: var(--bg);
+      color: var(--ink-light);
+      border-color: var(--bg);
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 1.5rem auto;
+      padding: 0 1.5rem 3rem;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--surface);
+      color: var(--ink-dark);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .card.pastel-mint {
+      background: var(--pastel-mint);
+    }
+
+    .card.pastel-lilac {
+      background: var(--pastel-lilac);
+    }
+
+    .card.pastel-peach {
+      background: var(--pastel-peach);
+    }
+
+    .card h2 {
+      font-size: 1.3rem;
+      margin-bottom: 0.65rem;
+      color: var(--ink-dark);
+    }
+
+    .card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 0.55rem;
+      color: var(--ink-dark);
+    }
+
+    .card p, .card li {
+      color: var(--ink-muted);
+      font-size: 0.96rem;
+    }
+
+    .card p + p {
+      margin-top: 0.65rem;
+    }
+
+    .card strong {
+      color: var(--ink-dark);
+    }
+
+    .card ul, .card ol {
+      padding-left: 1.25rem;
+      margin-top: 0.5rem;
+    }
+
+    .card li + li {
+      margin-top: 0.4rem;
+    }
+
+    .formula-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--bg);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      margin: 0.75rem 0;
+      font-family: "Cambria Math", "Times New Roman", serif;
+      font-size: 1.02rem;
+      color: var(--ink-dark);
+    }
+
+    code {
+      background: var(--surface-pastel);
+      color: var(--ink-dark);
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+
+    .sim-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .btn {
+      background: var(--surface-pastel);
+      color: var(--ink-dark);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .btn:hover {
+      background: var(--bg);
+      color: var(--ink-light);
+      border-color: var(--bg);
+    }
+
+    .sim-box {
+      width: 100%;
+      height: 620px;
+      border: 2px solid var(--bg);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    .sim-box iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.25rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.75rem;
+      font-size: 0.9rem;
+      background: var(--surface);
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.6rem 0.75rem;
+      text-align: left;
+    }
+
+    th {
+      background: var(--bg);
+      color: var(--ink-light);
+    }
+
+    td {
+      color: var(--ink-muted);
+    }
+
+    td[contenteditable="true"] {
+      color: var(--ink-dark);
+      background: var(--pastel-mint);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--bg);
+      color: var(--pastel-mint);
+      margin-left: 0.35rem;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>Contador Geiger-Müller — Portal de Simulación</h1>
+        <p>Instrumentación Nuclear · Spectrum Techniques ST360</p>
+      </div>
+      <nav aria-label="Secciones principales">
+        <button class="tab-btn active" data-tab="introduccion">Introducción</button>
+        <button class="tab-btn" data-tab="manual">Manual y Física</button>
+        <button class="tab-btn" data-tab="simulador">Simulador</button>
+        <button class="tab-btn" data-tab="practicas">Experiencias de Lab</button>
+        <button class="tab-btn" data-tab="especificaciones">Especificaciones</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- PESTAÑA 1: INTRODUCCIÓN -->
+    <section id="introduccion" class="tab-panel active">
+      <div class="card">
+        <h2>¿Qué es un contador Geiger-Müller y qué radiación detecta?</h2>
+        <p>
+          Un contador Geiger-Müller es un detector gaseoso diseñado para medir <strong>radiación ionizante</strong>
+          (partículas alfa <strong>α</strong>, partículas beta <strong>β</strong> y rayos gamma <strong>γ</strong> o X).
+          A menudo se habla coloquialmente de “radiación Geiger-Müller”, pero en realidad ese nombre corresponde al
+          <strong>tubo detector</strong> y al régimen físico de descarga en gas que permite contar cada evento de ionización.
+        </p>
+        <p>
+          Cuando la radiación atraviesa el gas encerrado en el tubo, arranca electrones de los átomos (ionización) y crea
+          pares <strong>ion positivo – electrón</strong>. Gracias a una diferencia de potencial elevada entre sus electrodos,
+          un solo par ion-electrón desencadena una avalancha de cargas que el circuito convierte en un pulso eléctrico
+          contable (CPS o CPM) y en un clic característico.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card pastel-lilac">
+          <h3>¿Cómo construyó Geiger el contador? (1908 – 1928)</h3>
+          <ul>
+            <li><strong>El prototipo de Rutherford y Geiger (1908–1913):</strong> Hans Wilhelm Geiger, trabajando junto a Ernest Rutherford en Mánchester, construyó un cilindro metálico hueco con un alambre central muy fino aislado en su eje y relleno de gas a baja presión. Al aplicar alto voltaje entre el cilindro y el hilo central, el paso de una partícula alfa ionizaba el gas y producía un pulso medible en un electrómetro.</li>
+            <li><strong>La mejora de Walther Müller (1928):</strong> Geiger y su estudiante Walther Müller perfeccionaron el diseño sellando el tubo con mezclas gaseosas específicas (gases nobles como argón o neón más un vapor extintor) y ventanas delgadas de mica. Esto multiplicó la sensibilidad, permitiendo detectar no solo partículas alfa, sino también radiación beta y gamma de forma portátil.</li>
+          </ul>
+        </div>
+
+        <div class="card pastel-mint">
+          <h3>Decaimiento Radiactivo y Estadística de Poisson</h3>
+          <ul>
+            <li><strong>Decaimiento exponencial de la fuente:</strong> Los núcleos inestables (como el <strong>Cs-137</strong>) se desintegran de manera espontánea. La actividad <em>A(t)</em> —número de desintegraciones por segundo en Becquerelios (Bq)— disminuye exponencialmente con el tiempo según su vida media <em>T<sub>1/2</sub></em>:
+              <div class="formula-box">A(t) = A<sub>0</sub> · e<sup>−λt</sup>   donde   λ = ln(2) / T<sub>1/2</sub></div>
+            </li>
+            <li><strong>¿Por qué los clics suenan irregulares? (Distribución de Poisson):</strong> Aunque la actividad promedio sea constante durante una práctica corta, cada desintegración nuclear es un proceso cuántico totalmente aleatorio e independiente. Por eso, el número de cuentas <em>k</em> detectadas en un intervalo de tiempo sigue una <strong>distribución de Poisson</strong>:
+              <div class="formula-box">P(k) = (μ<sup>k</sup> · e<sup>−μ</sup>) / k!   (con desviación estándar σ = √μ)</div>
+              Esto explica por qué el contador nunca marca exactamente el mismo número segundo a segundo, sino que fluctúa alrededor de un valor medio.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 2: MANUAL Y FÍSICA -->
+    <section id="manual" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Arquitectura Interna y Funcionamiento del Tubo</h2>
+          <ul>
+            <li><strong>Electrodos (cátodo y ánodo):</strong> Dentro del tubo Geiger-Müller hay dos electrodos: el <strong>cátodo</strong> (conectado al polo negativo, que coincide con la pared metálica cilíndrica exterior) y el <strong>ánodo</strong> (un hilo central muy fino, aislado eléctricamente y polarizado con voltaje positivo).</li>
+            <li><strong>Resistencia de polarización (MΩ):</strong> El alto voltaje no se aplica directamente al tubo; se inserta en serie una resistencia de valor óhmico alto (del orden de varios <strong>megaohmios, MΩ</strong>). Al producirse la avalancha, la caída de tensión en esta resistencia reduce momentáneamente el voltaje del tubo y ayuda a extinguir la descarga eléctrica.</li>
+            <li><strong>Región de avalancha total:</strong> A diferencia de las cámaras de ionización y los contadores proporcionales (que operan a menor voltaje y amplifican solo una fracción del gas), en el régimen Geiger el campo eléctrico es tan intenso que <strong>toda la cámara de gas se ioniza en avalancha</strong> ante un único par de iones.</li>
+            <li><strong>Meseta de Geiger (<em>Plateau</em>):</strong> Es el rango de voltaje óptimo de trabajo (dependiente de la geometría de la sonda y la mezcla gaseosa), situado justo por debajo del punto crítico donde ocurriría una descarga continua permanente.</li>
+          </ul>
+        </div>
+
+        <div class="card pastel-peach">
+          <h2>Limitaciones Fundamentales del Instrumento</h2>
+          <ol>
+            <li><strong>No distingue energía ni tipo de partícula:</strong> Debido a que la avalancha satura todo el volumen del tubo, el pulso eléctrico de salida tiene <strong>siempre la misma amplitud</strong> sin importar la energía de la radiación incidente. Por sí solo, el tubo no diferencia entre una partícula alfa, beta o gamma (para eso se usan láminas absorbentes o cámaras de ionización).</li>
+            <li><strong>Tiempo muerto y saturación a altas tasas:</strong> Tras cada evento de ionización existe un breve intervalo de ceguera llamado <strong>tiempo muerto</strong> (~100–200 µs), durante el cual los iones positivos lentos apantallan el ánodo y cualquier nueva radiación que entre no genera cuenta. A tasas muy altas (por encima de <strong>10<sup>4</sup> – 10<sup>5</sup> cuentas por segundo</strong>), el contador subestima la lectura real o se satura.</li>
+          </ol>
+
+          <h3 style="margin-top: 1.1rem;">Guía Rápida de Operación (ST360)</h3>
+          <ol>
+            <li><strong>Conexión y encendido:</strong> Conecta el cable de alimentación en la toma AC y verifica que la sonda GM esté conectada al puerto BNC.</li>
+            <li><strong>Ajuste de Alto Voltaje:</strong> Selecciona <code>HIGH VOLTAGE</code> con <code>DISPLAY SELECT</code> y ajusta el voltaje con <code>UP</code>/<code>DOWN</code> dentro de la meseta del tubo (<strong>850 V – 1000 V</strong>; recomendado <strong>900 V</strong>).</li>
+            <li><strong>Medición de fondo:</strong> Sin fuente en el portamuestras, presiona <code>COUNT</code> para registrar la radiación ambiental base.</li>
+            <li><strong>Colocación de muestra y blindaje:</strong> Inserta la pastilla radiactiva en el nivel deseado, configura el tiempo en <code>TIME</code> si deseas conteo temporizado y pulsa <code>COUNT</code>.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 3: SIMULADOR -->
+    <section id="simulador" class="tab-panel">
+      <div class="card">
+        <div class="sim-toolbar">
+          <div>
+            <h2>Entorno de Simulación 3D <span class="badge">Módulo Activo</span></h2>
+            <p>Ruta configurada: <code>./simulacion/index.html</code></p>
+          </div>
+          <div>
+            <button class="btn" id="reloadSimBtn">Recargar Simulación</button>
+            <button class="btn" id="fullscreenSimBtn">Pantalla Completa</button>
+          </div>
+        </div>
+        <div class="sim-box" id="simContainer">
+          <iframe
+            id="simFrame"
+            src="./simulacion/index.html"
+            title="Simulación del Contador Geiger-Müller ST360"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 4: EXPERIENCIAS DE LABORATORIO -->
+    <section id="practicas" class="tab-panel">
+      <div class="card pastel-mint">
+        <h2>Experiencias de Laboratorio Propuestas</h2>
+        <ul>
+          <li><strong>Práctica 1 — Ley del inverso del cuadrado:</strong> Mide la tasa de conteo del Cs-137 en distintos niveles de distancia (<em>d</em>) y comprueba la caída proporcional a <em>1/d²</em>.</li>
+          <li><strong>Práctica 2 — Atenuación por blindaje:</strong> Intercala láminas de plástico, aluminio y plomo entre la fuente y el tubo para comparar la absorción de radiación beta y gamma.</li>
+          <li><strong>Práctica 3 — Curva de meseta (Voltaje vs. Conteo):</strong> Barre el alto voltaje desde 750 V hasta 1050 V para identificar el umbral de arranque, la meseta Geiger y la zona de descarga continua.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Registro Rápido de Datos (Editable)</h3>
+        <p>Haz clic en cualquier celda resaltada para anotar tus lecturas de laboratorio o simulación.</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Condición / Nivel</th>
+              <th>Voltaje (V)</th>
+              <th>Cuentas / CPS</th>
+              <th>Fondo</th>
+              <th>Observaciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td contenteditable="true">Sin fuente (Fondo)</td>
+              <td contenteditable="true">900</td>
+              <td contenteditable="true">—</td>
+              <td contenteditable="true">—</td>
+              <td contenteditable="true">Radiación ambiental base</td>
+            </tr>
+            <tr>
+              <td contenteditable="true">Cs-137 · Nivel 1</td>
+              <td contenteditable="true">900</td>
+              <td contenteditable="true">—</td>
+              <td contenteditable="true">—</td>
+              <td contenteditable="true">Sin blindaje</td>
+            </tr>
+            <tr>
+              <td contenteditable="true">Cs-137 · Nivel 3</td>
+              <td contenteditable="true">900</td>
+              <td contenteditable="true">—</td>
+              <td contenteditable="true">—</td>
+              <td contenteditable="true">Con lámina de aluminio/plomo</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 5: ESPECIFICACIONES -->
+    <section id="especificaciones" class="tab-panel">
+      <div class="card">
+        <h2>Especificaciones Técnicas del Equipo Simulado</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Componente / Parámetro</th>
+              <th>Especificación de Referencia</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Contador digital</td>
+              <td>Spectrum Techniques <strong>ST360 Radiation Counter</strong> (display LED de 6 décadas)</td>
+            </tr>
+            <tr>
+              <td>Tubo detector</td>
+              <td>Tubo Geiger-Müller de ventana fina de mica (1.8–2.2 mg/cm²), relleno Ne/Ar + halógeno</td>
+            </tr>
+            <tr>
+              <td>Alto Voltaje (HV)</td>
+              <td>0 a +1200 V regulado digitalmente (meseta operativa típica: 850 V – 1000 V; recomendado: 900 V)</td>
+            </tr>
+            <tr>
+              <td>Fuente de referencia</td>
+              <td>Disco sellado <strong>Cs-137</strong> de <strong>0.25 µCi</strong> (9,250 Bq), vida media 30.1 años, emisión β/γ</td>
+            </tr>
+            <tr>
+              <td>Modos del panel frontal</td>
+              <td><code>COUNTS</code>, <code>TIME</code> (s), <code>RATE</code> (CPS), <code>HIGH VOLTAGE</code> (V), <code>ALARM POINT</code></td>
+            </tr>
+            <tr>
+              <td>Tiempo muerto típico</td>
+              <td>~150 µs (limitación de linealidad por encima de 10<sup>4</sup> – 10<sup>5</sup> CPS)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const tabButtons = document.querySelectorAll(".tab-btn");
+    const tabPanels = document.querySelectorAll(".tab-panel");
+    const simFrame = document.getElementById("simFrame");
+    const simContainer = document.getElementById("simContainer");
+    const reloadSimBtn = document.getElementById("reloadSimBtn");
+    const fullscreenSimBtn = document.getElementById("fullscreenSimBtn");
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const targetId = btn.dataset.tab;
+
+        tabButtons.forEach((b) => b.classList.remove("active"));
+        tabPanels.forEach((p) => p.classList.remove("active"));
+
+        btn.classList.add("active");
+        document.getElementById(targetId).classList.add("active");
+      });
+    });
+
+    reloadSimBtn.addEventListener("click", () => {
+      simFrame.src = simFrame.src;
+    });
+
+    fullscreenSimBtn.addEventListener("click", () => {
+      if (simContainer.requestFullscreen) {
+        simContainer.requestFullscreen();
+      }
+    });
+  </script>
+</body>
+</html>
