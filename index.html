@@ -330,52 +330,45 @@
 
     <!-- PESTAÑA 2: EXPERIENCIAS DE LABORATORIO -->
     <section id="practicas" class="tab-panel">
-      <div class="card pastel-mint">
-        <h2>Experiencias de Laboratorio Propuestas</h2>
-        <ul>
-          <li><strong>Práctica 1 — Ley del inverso del cuadrado:</strong> Mide la tasa de conteo del Cs-137 en distintos niveles de distancia (<em>d</em>) y comprueba la caída proporcional a <em>1/d²</em>.</li>
-          <li><strong>Práctica 2 — Atenuación por blindaje:</strong> Intercala láminas de plástico, aluminio y plomo entre la fuente y el tubo para comparar la absorción de radiación beta y gamma.</li>
-          <li><strong>Práctica 3 — Curva de meseta (Voltaje vs. Conteo):</strong> Barre el alto voltaje desde 750 V hasta 1050 V para identificar el umbral de arranque, la meseta Geiger y la zona de descarga continua.</li>
-        </ul>
+      <div class="card pastel-lilac">
+        <h2>Flujo de Trabajo y Análisis de Datos</h2>
+        <p>
+          Durante cada práctica, realiza tus mediciones en el simulador y sigue la evolución de los datos en la
+          <strong>graficadora en vivo</strong> para observar la tendencia general del fenómeno antes de cerrar la toma.
+        </p>
+        <p>
+          Una vez completada la serie, <strong>descarga o exporta los datos a Excel</strong> para organizarlos, restar el
+          conteo de fondo cuando corresponda y llevarlos a un <strong>software especializado</strong> (por ejemplo, Origin,
+          Python, MATLAB o herramientas de ajuste de curvas) donde podrás hacer ajustes no lineales, propagación de
+          incertidumbres y comparaciones con modelos teóricos con mayor precisión.
+        </p>
       </div>
 
-      <div class="card">
-        <h3>Registro Rápido de Datos (Editable)</h3>
-        <p>Haz clic en cualquier celda resaltada para anotar tus lecturas de laboratorio o simulación.</p>
-        <table>
-          <thead>
-            <tr>
-              <th>Condición / Nivel</th>
-              <th>Voltaje (V)</th>
-              <th>Cuentas / CPS</th>
-              <th>Fondo</th>
-              <th>Observaciones</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td contenteditable="true">Sin fuente (Fondo)</td>
-              <td contenteditable="true">900</td>
-              <td contenteditable="true">—</td>
-              <td contenteditable="true">—</td>
-              <td contenteditable="true">Radiación ambiental base</td>
-            </tr>
-            <tr>
-              <td contenteditable="true">Cs-137 · Nivel 1</td>
-              <td contenteditable="true">900</td>
-              <td contenteditable="true">—</td>
-              <td contenteditable="true">—</td>
-              <td contenteditable="true">Sin blindaje</td>
-            </tr>
-            <tr>
-              <td contenteditable="true">Cs-137 · Nivel 3</td>
-              <td contenteditable="true">900</td>
-              <td contenteditable="true">—</td>
-              <td contenteditable="true">—</td>
-              <td contenteditable="true">Con lámina de aluminio/plomo</td>
-            </tr>
-          </tbody>
-        </table>
+      <div class="card pastel-mint">
+        <h2>Experiencias de Laboratorio Detalladas</h2>
+        <ol>
+          <li>
+            <strong>Práctica 1 — Ley del inverso del cuadrado:</strong>
+            <ul>
+              <li><strong>Qué consiste:</strong> Mide la tasa de conteo (CPS) o el número de cuentas en intervalos fijos colocando la fuente de <strong>Cs-137</strong> en distintos niveles o distancias (<em>d</em>) respecto a la ventana del tubo Geiger-Müller, manteniendo constante el alto voltaje (por ejemplo, en 900 V) y sin interponer blindajes.</li>
+              <li><strong>Qué analizar:</strong> Observa cómo la intensidad detectada cae rápidamente al alejar la fuente. En la graficadora verás una caída pronunciada no lineal; al exportar a Excel y ajustar en un software especializado, podrás comprobar si sigue una ley cercana a <em>1/d²</em> (o si hay desviaciones por tamaño finito de la fuente/detector, dispersión o radiación de fondo).</li>
+            </ul>
+          </li>
+          <li>
+            <strong>Práctica 2 — Atenuación por blindaje:</strong>
+            <ul>
+              <li><strong>Qué consiste:</strong> Con la fuente de <strong>Cs-137</strong> en una posición fija y el contador en su región de trabajo, toma mediciones sin blindaje y luego intercalando distintas láminas o espesores absorbentes (como plástico, aluminio o plomo) entre la fuente y la sonda.</li>
+              <li><strong>Qué analizar:</strong> Compara cómo se reduce la tasa de conteo según el material y el espesor. Podrás distinguir el comportamiento de absorción de la radiación beta (frenada con mayor facilidad en espesores moderados de bajo/medio número atómico) frente a la mayor penetración de la componente gamma, analizando en Excel o en un programa de ajuste la atenuación exponencial y el aporte del fondo ambiental.</li>
+            </ul>
+          </li>
+          <li>
+            <strong>Práctica 3 — Curva de meseta (Voltaje vs. Conteo):</strong>
+            <ul>
+              <li><strong>Qué consiste:</strong> Mantén la fuente de <strong>Cs-137</strong> en una posición fija y ve variando el <strong>Alto Voltaje</strong> de forma escalonada (por ejemplo, desde valores bajos como 750 V hasta superar los 1000 V), registrando las cuentas o CPS en cada paso.</li>
+              <li><strong>Qué analizar:</strong> La gráfica de conteo frente a voltaje te permitirá identificar tres zonas características: el <strong>umbral de arranque</strong> (donde empiezan a contarse pulsos), la <strong>meseta de Geiger</strong> (una región relativamente plana donde las variaciones pequeñas de voltaje cambian poco el conteo) y la <strong>zona de descarga continua / inestabilidad</strong> si se excede el límite superior. Ajustar tramos o analizar la pendiente de la meseta en un software especializado ayuda a elegir un voltaje de operación estable y seguro.</li>
+            </ul>
+          </li>
+        </ol>
       </div>
     </section>
 
