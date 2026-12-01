@@ -1,0 +1,395 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #263331;
+  background: #b7b9b8;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.topbar {
+  position: fixed;
+  z-index: 3;
+  inset: 0 0 auto;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px;
+  background: rgba(235, 236, 230, 0.94);
+  border-bottom: 1px solid #aeb3ae;
+  font-size: 13px;
+}
+
+.topbar span {
+  color: #65726f;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+main,
+#scene {
+  position: fixed;
+  inset: 0;
+}
+
+#scene canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+
+#scene canvas:active {
+  cursor: grabbing;
+}
+
+.ui {
+  position: fixed;
+  z-index: 2;
+  left: 18px;
+  bottom: 18px;
+  width: 290px;
+  padding: 13px;
+  border: 2px solid #68b7ac;
+  border-radius: 10px;
+  background: rgba(239, 240, 233, 0.96);
+  box-shadow: 0 8px 26px #30353435;
+}
+
+.screen {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  min-height: 72px;
+  margin-bottom: 10px;
+  padding: 8px 12px;
+  border: 3px solid #62b4a9;
+  border-radius: 6px;
+  background: #151a1a;
+  color: #ff4658;
+  font-family: "Courier New", monospace;
+}
+
+.screen small {
+  grid-column: 1 / -1;
+  color: #a4c4bf;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 0.12em;
+}
+
+.screen strong {
+  font-size: 37px;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-shadow: 0 0 9px #ff334b;
+}
+
+.screen span {
+  padding-bottom: 3px;
+  color: #aab8b5;
+  font-size: 10px;
+}
+
+.button-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+  margin-bottom: 11px;
+}
+
+button,
+select {
+  font: inherit;
+}
+
+.button-grid button,
+.insert-button {
+  min-height: 39px;
+  border: 1px solid #529e94;
+  border-radius: 6px;
+  background: #d7e0dc;
+  color: #344541;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.button-grid button:hover,
+.insert-button:hover {
+  background: #c6d8d2;
+}
+
+.button-grid button:active,
+.insert-button:active {
+  transform: translateY(1px);
+}
+
+.ui label {
+  display: block;
+  margin-top: 9px;
+  color: #50605c;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.ui select {
+  display: block;
+  width: 100%;
+  height: 32px;
+  margin-top: 4px;
+  padding: 0 8px;
+  border: 1px solid #a9b5b0;
+  border-radius: 5px;
+  background: #fff;
+  color: #293633;
+}
+
+.insert-button {
+  width: 100%;
+  margin-top: 10px;
+}
+
+#sampleStatus,
+#runStatus,
+.note {
+  margin: 8px 0 0;
+  color: #53625e;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+#runStatus {
+  font-weight: bold;
+}
+
+.note {
+  color: #78827f;
+  font-size: 10px;
+}
+
+@media (max-width: 650px) {
+  .topbar {
+    height: 38px;
+    padding: 0 10px;
+    font-size: 11px;
+  }
+
+  .topbar span {
+    max-width: 48%;
+    text-align: right;
+    font-size: 8px;
+  }
+
+  .ui {
+    left: 8px;
+    bottom: 8px;
+    width: min(275px, calc(100vw - 16px));
+    padding: 10px;
+  }
+
+  .screen {
+    min-height: 60px;
+  }
+
+  .screen strong {
+    font-size: 31px;
+  }
+}
+.overlay[hidden] {
+  display: none;
+}
+
+.overlay {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgba(25, 30, 29, 0.48);
+}
+
+.control-dialog {
+  width: min(460px, 100%);
+  padding: 18px;
+  border: 2px solid #68b7ac;
+  border-radius: 12px;
+  background: #eff0e9;
+  box-shadow: 0 18px 60px #10161555;
+  color: #293633;
+}
+
+.dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.dialog-header h2 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.dialog-header p {
+  margin: 4px 0 0;
+  color: #697773;
+  font-size: 11px;
+}
+
+.close-button {
+  min-height: 36px;
+  padding: 0 10px;
+  border: 1px solid #859590;
+  border-radius: 6px;
+  background: #fff;
+  color: #33423e;
+  font-size: 10px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.button-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.button-grid button,
+.insert-button {
+  min-height: 48px;
+  border: 1px solid #529e94;
+  border-radius: 6px;
+  background: #d7e0dc;
+  color: #344541;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.button-grid button:hover,
+.insert-button:hover {
+  background: #c6d8d2;
+}
+
+.sample-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.sample-controls label {
+  color: #50605c;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.sample-controls select {
+  display: block;
+  width: 100%;
+  height: 36px;
+  margin-top: 5px;
+  padding: 0 8px;
+  border: 1px solid #a9b5b0;
+  border-radius: 5px;
+  background: white;
+}
+
+.insert-button {
+  grid-column: 1 / -1;
+}
+
+#sampleStatus,
+#runStatus,
+.note {
+  margin: 9px 0 0;
+  color: #53625e;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+#runStatus {
+  font-weight: bold;
+}
+
+.note {
+  color: #78827f;
+  font-size: 10px;
+}
+
+@media (max-width: 500px) {
+  .dialog-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .button-grid button {
+    min-height: 44px;
+    font-size: 10px;
+  }
+}
+.experimenter-trigger {
+  position: fixed;
+  z-index: 4;
+  top: 54px;
+  left: 16px;
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1px solid #529e94;
+  border-radius: 6px;
+  background: #eff0e9;
+  color: #344541;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.overlay[hidden] {
+  display: none;
+}
+
+.ui label {
+  display: block;
+  margin-top: 12px;
+  color: #50605c;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.ui select {
+  display: block;
+  width: 100%;
+  height: 36px;
+  margin-top: 5px;
+  padding: 0 8px;
+  border: 1px solid #a9b5b0;
+  border-radius: 5px;
+  background: white;
+}
+
+.topbar {
+  gap: 12px;
+}
+
+.topbar .power-status {
+  color: #a33a32;
+  font-weight: 700;
+}
+
+#scene canvas {
+  cursor: crosshair;
+}
