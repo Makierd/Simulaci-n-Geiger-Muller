@@ -786,7 +786,8 @@ for (const x of [
 // Láminas de reserva visibles en las ranuras.
 for (let index = 0; index < obstacleOptions.length; index++) {
   const option = obstacleOptions[index];
-  const y = 0.18 + index * 0.125;
+  // La primera opción de la lista queda arriba, como en la caja real.
+  const y = 0.18 + (obstacleOptions.length - 1 - index) * 0.125;
 
   for (const x of [-0.53, 0.53]) {
     addMesh(
