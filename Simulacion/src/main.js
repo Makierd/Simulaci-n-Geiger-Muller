@@ -786,8 +786,7 @@ for (const x of [
 // Láminas de reserva visibles en las ranuras.
 for (let index = 0; index < obstacleOptions.length; index++) {
   const option = obstacleOptions[index];
-  // La primera opción de la lista queda arriba, como en la caja real.
-  const y = 0.18 + (obstacleOptions.length - 1 - index) * 0.125;
+  const y = 0.18 + index * 0.125;
 
   for (const x of [-0.53, 0.53]) {
     addMesh(
@@ -877,8 +876,10 @@ obstacleOptions.forEach((option, index) => {
   const item = document.createElement("option");
   item.value = String(index);
   item.textContent = `${option.material} · ${option.thickness}`;
-  obstacleSelect.append(item);
+  obstacleSelect.prepend(item); // mismo orden que la caja (de arriba abajo)
 });
+
+obstacleSelect.selectedIndex = 0; // queda elegida la primera de arriba
 
 const obstacleLevelLabel = document.createElement("label");
 obstacleLevelLabel.textContent = "Estante del obstáculo";
