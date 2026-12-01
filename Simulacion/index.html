@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simulación Geiger-Müller</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+
+  <body>
+    <header class="topbar">
+      <strong>Laboratorio · Geiger-Müller</strong>
+      <span>SIMULACIÓN EDUCATIVA · SIN RADIACIÓN REAL</span>
+      <span id="powerStatus" class="power-status">
+  Alimentación desconectada · pulsa el enchufe
+</span>
+    </header>
+
+    <main>
+      <div
+        id="scene"
+        aria-label="Montaje tridimensional del contador Geiger-Müller"
+      ></div>
+
+      <button
+        id="openExperimenter"
+        class="experimenter-trigger"
+        type="button"
+      >
+        EXPERIMENTADOR · PREPARAR MUESTRA
+      </button>
+
+      <!-- Controles del contador: se muestran al tocar el instrumento -->
+      <div id="controlOverlay" class="overlay" hidden>
+        <section
+          class="control-dialog"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="dialogTitle"
+        >
+          <header class="dialog-header">
+            <div>
+              <h2 id="dialogTitle">SPECTECH · ST360 COUNTER</h2>
+              <p>Panel de control del instrumento</p>
+            </div>
+
+            <button
+              id="closeControls"
+              class="close-button"
+              type="button"
+              aria-label="Volver a la escena"
+            >
+              VOLVER A LA ESCENA
+            </button>
+          </header>
+
+          <div class="screen">
+            <small id="mode">COUNTS</small>
+            <strong id="readout">----</strong>
+            <span id="unit">sin modelo</span>
+          </div>
+
+          <div class="button-grid" aria-label="Botones del contador">
+            <button data-action="count" type="button">COUNT</button>
+            <button data-action="stop" type="button">STOP</button>
+            <button data-action="reset" type="button">RESET</button>
+            <button data-action="display" type="button">
+              DISPLAY SELECT
+            </button>
+            <button data-action="down" type="button">DOWN</button>
+            <button data-action="up" type="button">UP</button>
+          </div>
+
+          <p id="runStatus" role="status" aria-live="polite">
+            Conteo detenido
+          </p>
+
+          <p class="note">
+            Pulsa “Volver a la escena” para observar la pantalla del instrumento.
+          </p>
+        </section>
+      </div>
+
+      <!-- Preparación independiente del experimento -->
+      <div id="experimenterOverlay" class="overlay" hidden>
+        <section
+          class="control-dialog experimenter-dialog"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="experimenterTitle"
+        >
+          <header class="dialog-header">
+            <div>
+              <h2 id="experimenterTitle">Preparar el experimento</h2>
+              <p>Selecciona la muestra y su posición dentro de la caja.</p>
+            </div>
+
+            <button
+              id="closeExperimenter"
+              class="close-button"
+              type="button"
+            >
+              CERRAR
+            </button>
+          </header>
+
+          <div class="experimenter-fields">
+            <label>
+              Muestra didáctica
+              <select id="experimentSampleType">
+                <option value="">Selecciona una muestra</option>
+                <option value="A">Muestra didáctica A</option>
+                <option value="B">Muestra didáctica B</option>
+              </select>
+            </label>
+
+            <label>
+              Nivel de la caja
+              <select id="experimentSlotSelect"></select>
+            </label>
+          </div>
+
+          <button id="insertSample" class="insert-button" type="button">
+            INSERTAR / RETIRAR MUESTRA
+          </button>
+
+          <p id="sampleStatus" role="status" aria-live="polite">
+            No hay muestra en la caja.
+          </p>
+        </section>
+      </div>
+    </main>
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+      }
+    </script>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
